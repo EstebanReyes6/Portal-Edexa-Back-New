@@ -1,0 +1,6 @@
+@Tork_HostAddress = http://localhost:5286
+
+GET {{Tork_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
