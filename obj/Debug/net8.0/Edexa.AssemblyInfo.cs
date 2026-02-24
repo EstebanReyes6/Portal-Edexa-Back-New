@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Edexa")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2eab618c3a26869ed7f85e3b9f9389df7f990d41")]
 [assembly: System.Reflection.AssemblyProductAttribute("Edexa")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Edexa")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
