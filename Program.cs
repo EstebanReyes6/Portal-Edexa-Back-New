@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configuración de CORS para desarrollo y producción
+// Configuraciï¿½n de CORS para desarrollo y producciï¿½n
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowLocalAndProd", policy =>
@@ -26,7 +26,7 @@ builder.Services.AddCors(options =>
 // Agregar controladores
 builder.Services.AddControllers();
 
-// Configuración de Swagger con autenticación JWT
+// Configuraciï¿½n de Swagger con autenticaciï¿½n JWT
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
@@ -62,13 +62,13 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// Configuración de base de datos
+// Configuraciï¿½n de base de datos
 builder.Services.AddDbContext<PtxEdexaContext>(options =>
 {
     options.UseSqlServer(builder.Configuration.GetConnectionString("ConectionPTXEdexa"));
 });
 
-// Inyección de dependencias
+// Inyecciï¿½n de dependencias
 builder.Services.AddTransient<AuthInterface, AuthService>();
 builder.Services.AddTransient<IPasswordResetService, PasswordResetService>();
 builder.Services.AddTransient<EncryptUtilities>();
@@ -76,7 +76,7 @@ builder.Services.AddSingleton<JWTUtils>();
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
 builder.Services.AddScoped<EmailService>();
 
-// ?? Configuración JWT Authentication
+// ?? Configuraciï¿½n JWT Authentication
 var jwtSettings = builder.Configuration.GetSection("Jwt").Get<JwtSettings>();
 var key = Encoding.ASCII.GetBytes(jwtSettings.Key);
 
@@ -93,7 +93,7 @@ builder.Services.AddAuthentication(options =>
         IssuerSigningKey = new SymmetricSecurityKey(key),
         ValidateIssuer = false,
         ValidateAudience = false,
-        ClockSkew = TimeSpan.Zero // sin tolerancia para expiración
+        ClockSkew = TimeSpan.Zero // sin tolerancia para expiraciï¿½n
     };
 
     options.Events = new JwtBearerEvents
@@ -111,7 +111,7 @@ builder.Services.AddAuthentication(options =>
                 context.Response.StatusCode = 401;
                 context.Response.ContentType = "application/json";
 
-                var result = JsonSerializer.Serialize(new { error = "Token inválido o expirado" });
+                var result = JsonSerializer.Serialize(new { error = "Token invï¿½lido o expirado" });
                 return context.Response.WriteAsync(result);
             }
 
@@ -131,11 +131,11 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-// CORS antes de autenticación
+// CORS antes de autenticaciï¿½n
 app.UseCors("AllowLocalAndProd");
 
-app.UseAuthentication(); // primero autenticación
-app.UseAuthorization();  // luego autorización
+app.UseAuthentication(); // primero autenticaciï¿½n
+app.UseAuthorization();  // luego autorizaciï¿½n
 
 app.MapControllers();
 
