@@ -256,7 +256,9 @@ namespace Tork.Controllers
                                 IdCentroCosto = reader["idcentrocosto"].ToString(),
                                 NombreCentroCosto = reader["nombrecentrocosto"]?.ToString(),
                                 Nombre = reader["Nombre"]?.ToString(),
-                                id_empresa = reader["id_empresa"]?.ToString()
+                                id_empresa = reader["id_empresa"]?.ToString(),
+                                oc = reader["OrdenCompra"]?.ToString()
+
                             });
 
                         }
@@ -365,7 +367,8 @@ namespace Tork.Controllers
                                 IdCentroCosto = reader["idcentrocosto"].ToString(),
                                 NombreCentroCosto = reader["nombrecentrocosto"]?.ToString(),
                                 Nombre = reader["Nombre"]?.ToString(),
-                                id_empresa = reader["id_empresa"]?.ToString()
+                                id_empresa = reader["id_empresa"]?.ToString(),
+                                oc = reader["OrdenCompra"]?.ToString()
                             });
                         }
                     }

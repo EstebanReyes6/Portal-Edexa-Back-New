@@ -14,5 +14,7 @@
         public string NombreCentroCosto { get; set; }
         public string Nombre { get; set; }
         public string id_empresa { get; set; }
+        public string oc { get; set; }
+
     }
 }
